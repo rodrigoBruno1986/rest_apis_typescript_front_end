@@ -35,17 +35,18 @@ export default function Products() {
 
     return (
         <>
-            <div className="flex justify-between">
-                <h2 className="text-2xl font-bold">Nuevo producto</h2>
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
+                <h2 className="text-2xl font-bold text-gray-800">Productos</h2>
                 <Link
                     to="/products/new"
-                    className="bg-indigo-600 text-white text-sm hover:bg-indigo-500 px-4 py-2 rounded-md"
+                    className="bg-indigo-600 text-white text-sm hover:bg-indigo-500 px-4 py-2 rounded-md transition-colors w-full sm:w-auto text-center"
                 >
                     Agregar producto
                 </Link>
             </div>
 
-            <div className="p-2">
+            {/* Vista de escritorio - Tabla */}
+            <div className="hidden md:block p-2">
                 <table className="w-full mt-5 table-auto">
                     <thead className="bg-slate-800 text-white">
                         <tr>
@@ -63,10 +64,20 @@ export default function Products() {
                 </table>
             </div>
 
-
+            {/* Vista móvil - Lista de tarjetas */}
+            <div className="md:hidden">
+                {products.length === 0 ? (
+                    <div className="text-center py-8">
+                        <p className="text-gray-500 text-lg">No hay productos disponibles</p>
+                    </div>
+                ) : (
+                    <div className="space-y-4">
+                        {products.map((product) => (
+                            <ProductDetails key={product.id} product={product} />
+                        ))}
+                    </div>
+                )}
+            </div>
         </>
-
-
-
     );
 }

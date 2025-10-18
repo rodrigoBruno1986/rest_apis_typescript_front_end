@@ -57,53 +57,59 @@ export default function NewProducts() {
 
     return (
         <>
-            <div className="flex justify-between">
-                <h2 className="text-2xl font-bold">Registrar producto</h2>
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
+                <h2 className="text-2xl font-bold text-gray-800">Registrar producto</h2>
                 <Link
                     to="/"
-                    className="bg-indigo-600 text-white text-sm hover:bg-indigo-500 px-4 py-2 rounded-md"
+                    className="bg-indigo-600 text-white text-sm hover:bg-indigo-500 px-4 py-2 rounded-md transition-colors w-full sm:w-auto text-center"
                 >
                     Volver a productos
                 </Link>
             </div>
 
-            <Form className="mt-10" method="post">
-                <div className="mb-4">
-                    <label className="text-gray-800" htmlFor="name">
-                        Nombre Producto:
-                    </label>
-                    <input
-                        id="name"
-                        type="text"
-                        className="mt-2 block w-full p-3 bg-gray-50"
-                        placeholder="Nombre del Producto"
-                        name="name"
-                    />
-                </div>
-                <div className="mb-4">
-                    <label className="text-gray-800" htmlFor="price">
-                        Precio:
-                    </label>
-                    <input
-                        id="price"
-                        type="text"
-                        value={price}
-                        onChange={handlePriceChange}
-                        className="mt-2 block w-full p-3 bg-gray-50"
-                        placeholder="0.00"
-                        name="price"
-                        required
-                    />
-                    <small className="text-gray-500 text-sm">
-                        Solo números y punto decimal (ej: 199.99)
-                    </small>
-                </div>
-                <input
-                    type="submit"
-                    className="mt-5 w-full bg-indigo-600 p-2 text-white font-bold text-lg cursor-pointer rounded"
-                    value="Registrar Producto"
-                />
-            </Form>
+            <div className="max-w-2xl mx-auto">
+                <Form className="bg-white rounded-lg shadow-md p-6" method="post">
+                    <div className="mb-6">
+                        <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="name">
+                            Nombre del Producto
+                        </label>
+                        <input
+                            id="name"
+                            type="text"
+                            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                            placeholder="Ingresa el nombre del producto"
+                            name="name"
+                            required
+                        />
+                    </div>
+                    
+                    <div className="mb-6">
+                        <label className="block text-gray-700 text-sm font-bold mb-2" htmlFor="price">
+                            Precio
+                        </label>
+                        <input
+                            id="price"
+                            type="text"
+                            value={price}
+                            onChange={handlePriceChange}
+                            className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition-all"
+                            placeholder="0.00"
+                            name="price"
+                            required
+                        />
+                        <p className="text-gray-500 text-xs mt-1">
+                            Solo números y punto decimal (ej: 199.99)
+                        </p>
+                    </div>
+                    
+                    <button
+                        type="submit"
+                        className="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3 px-6 rounded-lg transition-colors focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2"
+                    >
+                        Registrar Producto
+                    </button>
+                </Form>
+            </div>
         </>
     );
 }
