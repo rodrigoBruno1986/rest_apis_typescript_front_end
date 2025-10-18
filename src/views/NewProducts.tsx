@@ -16,7 +16,7 @@ export async function action({ request }: { request: Request }) {
     }
 
     try {
-        const validatedProduct = addProduct(data);
+        await addProduct(data);
       
         return { success: true };
     } catch (error) {
